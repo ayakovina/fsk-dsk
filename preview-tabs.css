@@ -1,0 +1,81 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.web-preview {
+  min-height: 100svh;
+  margin: 0;
+  background: #000;
+}
+
+.web-preview main {
+  display: grid;
+  justify-items: center;
+  gap: 72px;
+  padding: 104px 16px 48px;
+}
+
+.web-mockup {
+  position: relative;
+  width: min(100%, 1280px);
+  height: 800px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.web-mockup::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 5%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.web-mockup iframe {
+  display: block;
+  width: 1280px;
+  height: 800px;
+  border: 0;
+  pointer-events: none;
+  transform-origin: top left;
+}
+
+.preview-tabs {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #ffffff0f;
+  border-radius: 9px;
+  background: #0c0c0c;
+  font: 400 12px/1.5 "JetBrains Mono", monospace;
+  transform: translateX(-50%);
+}
+
+.preview-tabs a {
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: #bdbdbd;
+  text-decoration: none;
+}
+
+.preview-tabs a:hover { color: #fff; }
+
+.preview-tabs a[aria-current="page"] {
+  background: #1c1c1c;
+  color: #fff;
+}
+
+.preview-tabs a:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: -1px;
+}

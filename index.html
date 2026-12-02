@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ФСК — веб-макеты</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="preview-tabs.css?v=12">
+</head>
+<body class="web-preview">
+  <nav class="preview-tabs" aria-label="Режим просмотра">
+    <a href="web-fsk.html" aria-current="page">Web</a>
+    <a href="mobile-fsk.html">Mobile</a>
+  </nav>
+  <main aria-label="Веб-макеты">
+    <div class="web-mockup">
+      <iframe src="version-2.html?preview=web&amp;v=9" title="Главная ФСК со сферой и телефоном" scrolling="no" tabindex="-1" inert></iframe>
+    </div>
+    <div class="web-mockup" id="orb-intro">
+      <iframe data-src="web-fsk-orb-intro.html?v=13" title="Главная ФСК с раскрывающейся сферой Siri Orb" scrolling="no" tabindex="-1" inert></iframe>
+    </div>
+    <div class="web-mockup" id="orb-vertical">
+      <iframe src="web-fsk-orb-vertical.html?v=3" title="Главная ФСК с телефоном над сферой Siri Orb" scrolling="no" tabindex="-1" inert></iframe>
+    </div>
+    <div class="web-mockup">
+      <iframe src="web-fsk-strands.html?v=13" title="Главная ФСК со сферой Strands и телефоном" scrolling="no" tabindex="-1" inert></iframe>
+    </div>
+    <div class="web-mockup" id="dsk-web">
+      <iframe src="version-6/web-comparison.html?v=4" title="ДСК со сферой Siri Orb и телефоном" loading="lazy" scrolling="no" tabindex="-1" inert></iframe>
+    </div>
+    <div class="web-mockup">
+      <iframe data-src="version-6/web-comparison.html?intro=1&amp;v=4" title="ДСК с раскрывающейся сферой Siri Orb" scrolling="no" tabindex="-1" inert></iframe>
+    </div>
+  </main>
+  <script>
+    const fitMockups = new ResizeObserver(entries => {
+      for (const { target, contentRect } of entries) {
+        const frame = target.querySelector('iframe');
+        const scale = Math.min(1, contentRect.width / frame.offsetWidth);
+        frame.style.transform = `scale(${scale})`;
+        target.style.height = `${frame.offsetHeight * scale}px`;
+      }
+    });
+
+    const loadOnView = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        const frame = target.querySelector('iframe');
+        frame.src = frame.dataset.src;
+        loadOnView.unobserve(target);
+      }
+    }, { threshold: 0.25 });
+
+    for (const mockup of document.querySelectorAll('.web-mockup')) {
+      fitMockups.observe(mockup);
+      const frame = mockup.querySelector('iframe');
+      const enableBeamLoop = () => {
+        frame.contentDocument?.documentElement?.classList.add('web-preview-loop-beam');
+      };
+      frame.addEventListener('load', enableBeamLoop);
+      enableBeamLoop();
+      if (frame.dataset.src) loadOnView.observe(mockup);
+    }
+  </script>
+</body>
+</html>
