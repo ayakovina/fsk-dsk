@@ -1,0 +1,60 @@
+html, body { overflow: hidden; }
+
+.preview-widgets {
+  --contact-widget-size: 56px;
+  --contact-widget-right: 12px;
+  --contact-widget-bottom: 108px;
+}
+
+.preview-widgets #preview-cookies { display: none; }
+
+.preview-widgets .preview-sphere {
+  bottom: calc(var(--contact-widget-bottom) + var(--contact-widget-size) + 8px);
+  background: #dfe8e6;
+}
+
+.dsk-sphere-pin {
+  position: absolute;
+  z-index: 1;
+  top: -10px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 33px;
+  height: 16px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--c-bg-accent-primary);
+  color: #fff;
+  font: 400 11px/16px TTForsVariable, system-ui, sans-serif;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dsk-sphere-pin {
+    transform-origin: center bottom;
+    animation: dsk-sphere-pin-enter 420ms ease-out 180ms both;
+  }
+
+  @keyframes dsk-sphere-pin-enter {
+    from { opacity: 0; transform: translateY(3px) scale(.8); }
+    65% { opacity: 1; transform: translateY(-1px) scale(1.06); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+.preview-widgets .preview-call { bottom: var(--contact-widget-bottom); }
+
+.preview-call::before { animation: none; }
+
+.preview-sphere #widget-strands {
+  width: 38px;
+  height: 38px;
+}
+
+#dsk-mobile-sphere {
+  width: 38px;
+  height: 38px;
+}

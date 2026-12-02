@@ -1,0 +1,32 @@
+/* Native touch scrolling replaces the original carousel runtime. */
+.bento-swiper > .swiper-wrapper {
+  box-sizing: border-box;
+  gap: 12px;
+  overflow-x: auto;
+  padding-inline: 12px;
+  scroll-padding-inline: 12px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.bento-swiper > .swiper-wrapper > .swiper-slide {
+  flex: 0 0 min(89vw, 25rem);
+  scroll-snap-align: start;
+}
+
+.bento-swiper .swiper-pagination-bullet {
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.main-page .additional-terms-header .v7-button {
+  cursor: default;
+  pointer-events: none;
+}
+
+html.font-active[data-theme="2026"],
+html.font-active[data-theme="2026"] body {
+  color-scheme: only light;
+  background-color: #fff;
+}
